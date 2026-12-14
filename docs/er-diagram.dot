@@ -1,0 +1,42 @@
+digraph ER {
+  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.8, ranksep=1.0, fontname="Helvetica"];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=11, color="#555555", arrowhead=crow, arrowtail=tee, dir=both];
+
+  users [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="#0d6efd" colspan="3"><font color="white"><b>users</b></font></td></tr>
+      <tr><td>PK</td><td>id</td><td port="id">SERIAL</td></tr>
+      <tr><td></td><td>name</td><td>VARCHAR(100) NOT NULL</td></tr>
+      <tr><td>UQ</td><td>email</td><td>VARCHAR(255) NOT NULL</td></tr>
+      <tr><td></td><td>password_hash</td><td>VARCHAR(255) NOT NULL</td></tr>
+      <tr><td></td><td>created_at</td><td>TIMESTAMPTZ</td></tr>
+    </table>>];
+
+  categories [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="#198754" colspan="3"><font color="white"><b>categories</b></font></td></tr>
+      <tr><td>PK</td><td>id</td><td port="id">SERIAL</td></tr>
+      <tr><td port="user_id">FK</td><td>user_id</td><td>INTEGER NOT NULL</td></tr>
+      <tr><td></td><td>name</td><td>VARCHAR(50) NOT NULL</td></tr>
+      <tr><td></td><td>type</td><td>'income' | 'expense'</td></tr>
+      <tr><td></td><td>created_at</td><td>TIMESTAMPTZ</td></tr>
+      <tr><td colspan="3"><i>UNIQUE (user_id, name, type)</i></td></tr>
+    </table>>];
+
+  transactions [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="#dc3545" colspan="3"><font color="white"><b>transactions</b></font></td></tr>
+      <tr><td>PK</td><td>id</td><td>SERIAL</td></tr>
+      <tr><td port="user_id">FK</td><td>user_id</td><td>INTEGER NOT NULL</td></tr>
+      <tr><td port="category_id">FK</td><td>category_id</td><td>INTEGER NOT NULL</td></tr>
+      <tr><td></td><td>amount</td><td>NUMERIC(12,2) CHECK &gt; 0</td></tr>
+      <tr><td></td><td>description</td><td>VARCHAR(255)</td></tr>
+      <tr><td></td><td>date</td><td>DATE NOT NULL</td></tr>
+      <tr><td></td><td>created_at</td><td>TIMESTAMPTZ</td></tr>
+    </table>>];
+
+  users:id:e -> categories:user_id:w [label="1 : N  (ON DELETE CASCADE)"];
+  users:id:e -> transactions:user_id:w [label="1 : N  (ON DELETE CASCADE)"];
+  categories:id:e -> transactions:category_id:w [label="1 : N  (ON DELETE RESTRICT)"];
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Finance Tracker</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/dashboard.html"><i class="bi bi-wallet2"></i>Finance Tracker</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+              aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="/dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/transactions.html"><i class="bi bi-arrow-left-right"></i> Transactions</a></li>
+          <li class="nav-item"><a class="nav-link" href="/categories.html"><i class="bi bi-tags"></i> Categories</a></li>
+        </ul>
+        <span class="navbar-text text-white me-3"><i class="bi bi-person-circle"></i> <span id="nav-user"></span></span>
+        <button id="logout-btn" class="btn btn-outline-light btn-sm">Log out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div id="alert-box"></div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <h1 class="h3 mb-0">Dashboard</h1>
+      <form id="period-form" class="d-flex flex-wrap gap-2 align-items-center">
+        <label for="period" class="form-label mb-0 small text-muted">Period</label>
+        <select id="period" class="form-select form-select-sm w-auto">
+          <option value="month">This month</option>
+          <option value="year">This year</option>
+          <option value="all" selected>All time</option>
+        </select>
+      </form>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-4">
+        <div class="card stat-card income shadow-sm h-100"><div class="card-body">
+          <div class="text-muted small"><i class="bi bi-arrow-down-circle"></i> Total income</div>
+          <div class="stat-value amount-income" id="stat-income">0.00</div>
+        </div></div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card stat-card expense shadow-sm h-100"><div class="card-body">
+          <div class="text-muted small"><i class="bi bi-arrow-up-circle"></i> Total expenses</div>
+          <div class="stat-value amount-expense" id="stat-expense">0.00</div>
+        </div></div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card stat-card balance shadow-sm h-100"><div class="card-body">
+          <div class="text-muted small"><i class="bi bi-piggy-bank"></i> Balance</div>
+          <div class="stat-value" id="stat-balance">0.00</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-lg-7">
+        <div class="card shadow-sm border-0 h-100"><div class="card-body">
+          <h2 class="h6">Income vs expenses by month</h2>
+          <div class="chart-box"><canvas id="month-chart" aria-label="Monthly income and expenses chart" role="img"></canvas></div>
+        </div></div>
+      </div>
+      <div class="col-12 col-lg-5">
+        <div class="card shadow-sm border-0 h-100"><div class="card-body">
+          <h2 class="h6">Expenses by category</h2>
+          <div class="chart-box"><canvas id="category-chart" aria-label="Expenses by category chart" role="img"></canvas></div>
+          <p id="no-expenses" class="empty-state d-none">No expenses in this period.</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h6 mb-0">Recent transactions</h2>
+        <a href="/transactions.html" class="btn btn-sm btn-outline-primary">View all</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>Date</th><th>Category</th><th class="hide-sm">Description</th><th class="text-end">Amount</th></tr></thead>
+          <tbody id="recent-body"></tbody>
+        </table>
+      </div>
+      <p id="recent-empty" class="empty-state d-none">No transactions yet. <a href="/transactions.html">Add your first one</a>.</p>
+    </div></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

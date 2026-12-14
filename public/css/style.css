@@ -1,0 +1,65 @@
+/* Custom styles on top of Bootstrap 5 */
+:root {
+  --ft-primary: #0d6efd;
+  --ft-income: #198754;
+  --ft-expense: #dc3545;
+}
+
+body {
+  background-color: #f4f6fb;
+}
+
+.auth-page {
+  background: linear-gradient(135deg, #e8f0ff 0%, #f4f6fb 60%);
+}
+
+.brand-icon {
+  font-size: 3rem;
+  color: var(--ft-primary);
+}
+
+.navbar-brand i {
+  margin-right: 0.4rem;
+}
+
+.stat-card {
+  border: 0;
+  border-left: 4px solid transparent;
+}
+.stat-card.income  { border-left-color: var(--ft-income); }
+.stat-card.expense { border-left-color: var(--ft-expense); }
+.stat-card.balance { border-left-color: var(--ft-primary); }
+
+.stat-card .stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.amount-income  { color: var(--ft-income);  font-weight: 600; }
+.amount-expense { color: var(--ft-expense); font-weight: 600; }
+
+.chart-box {
+  position: relative;
+  height: 300px;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.empty-state {
+  text-align: center;
+  color: #6c757d;
+  padding: 2rem 1rem;
+}
+
+/* Small screens: tighter spacing, hide less important columns */
+@media (max-width: 576px) {
+  .stat-card .stat-value { font-size: 1.3rem; }
+  .hide-sm { display: none; }
+  .chart-box { height: 240px; }
+}
+
+/* Bootstrap tables set their own text colour, so a more specific selector is needed */
+.table td.amount-income  { color: var(--ft-income); }
+.table td.amount-expense { color: var(--ft-expense); }
